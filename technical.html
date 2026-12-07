@@ -72,16 +72,15 @@
 <h4><p> HTTP or HTTPS APIs</p></h4> Static routes that mimic an internal service, with an optional TLS certificate and a configurable Server banner. 
 <h4><p>TCP services</p></h4> Line-based protocols (FTP, SMTP, POP3, memcached, telnet-style admin consoles) or Redis's protocol. They send a fixed greeting and a fixed reply per command word.
 <h4><p>SSH</p></h4> Only the opening version exchange and key negotiation, then it hangs up. There's no login, no channel and no shell. It records the client's version string and its HASSH fingerprint, which links one tool's activity across decoys and days even as its IPs change.
-Templates via lebel new: internal API, IAM cache, Kubernetes API, Redis, FTP, SSH.
+Templates via lebel new: internal API, IAM cache, Kubernetes API, Redis, FTP, SSH.<br>
 
-Bait and canaries:
+Bait and canaries:<br>
 
-Fake credentials and tokens carry a {canary} ID filled in at deploy time. Decoy hostnames end in .invalid, so they resolve nowhere.
-A request that sends a canary ID back to a decoy is logged as canary_seen. Cold Weld's canary watcher then turns it into an alert, which is what started the lab incident report.
+Fake credentials and tokens carry a {canary} ID filled in at deploy time. Decoy hostnames end in .invalid, so they resolve nowhere.<br>
 
-Autoscuttle (when a decoy is fingerprinted):
+Autoscuttle (when a decoy is fingerprinted):<br>
 
-Triggers:
+Triggers:<br>
 a scanner signature in the user agent or client ID (nuclei, nmap, masscan, zgrab, Shodan, Censys and others; extendable);
 too many unknown paths (6 by default);
 a request rate limit.
