@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noah Orejuela — Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+</head>
+<body>
+
+<header>
+  <a class="brand" href="index.html"><img src="logo.png" alt="Contact Us"></a>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="technical.html">Technical Documentation</a></li>
+      <li><a class="active" href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <h1>Contact us</h1>
+
+  <p class="lead">Questions, reports, or anything else — send a note.</p>
+  <p class="lead">Please keep any and all issues raised for the Cold-Weld tool human auditable, verbose PRs from LLMs will not be accepted.
+  <h2>Direct</h2>
+
+  <ul class="plain">
+    <li>Email: <a href="mailto:noah.ore@proton.me">noah.ore@proton.me</a></li>
+    <li>Repository: <a href="https://github.com/NoahOrejuela/Cold-Weld">https://github.com/NoahOrejuela/Cold-Weld</a></li>
+    <li>Phone: [available upon request]</li>
+    <li>Send all mail correspondance to PO box. [available upon request]</li>
+  </ul>
+
+  <h2>Send a message</h2>
+
+
+  <form action="#" method="post">
+
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="topic">Topic</label>
+    <select id="topic" name="topic">
+      <option>General question</option>
+      <option>Bug report</option>
+      <option>Security disclosure</option>
+      <option>Other</option>
+    </select>
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" required></textarea>
+
+    <button type="submit">Send message</button>
+
+  </form>
+
+</main>
+
+<footer>
+  2026 Noah Orejuela @ Rutgers University [assoc: RUSEC, RAISE]
+</footer>
+
+</body>
+</html>

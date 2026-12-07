@@ -1,0 +1,136 @@
+/* WHAT IS A CSS STYLE SHEET */
+
+body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  font: 16px/1.6 system-ui, sans-serif;
+  color: #1b252d;
+}
+
+a { color: #24578a; }
+
+h2 {
+  margin-top: 2.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+img.pic {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+code, pre {
+  font-family: ui-monospace, Menlo, monospace;
+  background: #f2f4f6;
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+
+ul.plain { list-style: none; padding: 0; }
+
+/* head */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.brand img { height: 34px; }
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+}
+
+nav a.active { color: #1b252d; }
+
+/* home */
+.lead { font-size: 1.15rem; }
+
+.actions a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid #24578a;
+}
+
+ul.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+ul.cards li {
+  background: #f2f4f6;
+  padding: 1rem;
+}
+
+/* diagrams stuff */
+figure { margin: 1.5rem 0; }
+figure img { width: 100%; 
+height: auto; }
+
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 520px;
+}
+
+input, select, textarea, button {
+  font: inherit;
+  padding: 0.5rem;
+}
+
+footer {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #5a6a75;
+}
+
+
+.slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  align-items: flex-left;
+}
+
+.slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.slide img { width: 100%; 
+height: auto; }
+
+.slide p {
+  display: flex;
+  justify-content: space-between;
+}

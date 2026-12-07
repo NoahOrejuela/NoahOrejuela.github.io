@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cold-Weld Technical</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32">
+</head>
+<body>
+
+
+
+<header>
+  <a class="brand" href="index.html"><img src="logo.png" alt="Technical_Documentation"></a>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="technical.html">Technical</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <h1>Technical</h1>
+
+  <p class="lead">A deeper dive into Cold-Weld as a tool, and usage notes.</p>
+
+  <h2>Requirements</h2>
+
+  <ul class="plain">
+    <li><strong>Platform</strong> — supported operating systems/paradigms</li>
+    <ul>Windows, Linux, Kubernetes</ul>
+    <li><strong>Runtime</strong> — only one language!</li>
+    <ul>Python3.11, and maybe internet.</ul>
+    <li><strong>Dependencies</strong> — external libraries or tools</li>
+    <ul><i>None [with the exception of Lebel]</i></ul>
+  </ul>
+
+  <h2>Architecture</h2>
+
+  <p>
+    This research harness is based off of Google DeepMind's research into a self regulating and improving harness [Harness^2]. The
+    concept of the tool is simple, a compact harness written in Python that is able to diagnose and improve tooling battery planning and execution. The harness comes pre-loaded with IR playbooks and distilled CTI knowledge on modern threats that allows the harness to <strong>triage and defend</strong> against agentic threats.  The frameworks at the forefront of the AOF disclosures are ARTEX, and CAIRN. These intrusion harnesses are loud and have distinct fingerprints; The harness is able to identify and then use appropriate tooling to remediate and triage intrusions and incidents. 
+    
+  </p>
+<img class ="pic" src="self-improvement.png">
+  <ul class="">
+    <li>
+      <h3>Model Context Protocol Server?</h3>
+      <p>Cold Weld ships with no MCP servers connected. MCP comes in only through plugins you add yourself from GitHub, and Cold Weld acts as a small, locked-down MCP client (cold_weld/mcp.py, about 390 lines). (0.22.3, now on main.)
+
+<p>Getting a server in (all done by the operator; the model can never fetch or install anything):</p>
+
+<code>cold-weld plugin add github:OWNER/REPO@<40-character commit SHA> --name NAME</code> downloads and fingerprints the plugin without executing any arguements. Only a <strong>full commit SHA</strong> is accepted, never a branch or tag, and GitHub is asked whether that commit is in the repo's own history, so a fork's commit is refused.
+<ul><code>inspect</code> starts the server and shows each tool exactly as the model would see it.</ul>
+<ul><code>pin</code> records those tool definitions as reviewed.</ul>
+<ul><code>update</code> moves to a newer commit and clears the pins, so new code means a new review.</ul>
+<ul><code>remove</code> deletes the files, the lock entry and the config block.</ul>
+<ul><code>allowed_owners</code> in <code>plugins.toml</code> (optional) refuses plugin add for any other GitHub owner.</p></ul>
+    </li>
+    <li>
+      <h3>Lebel</h3>
+      <p>Lebel is Cold Weld's built-in decoy subsystem. It lives inside Cold Weld at operator/scripts/lib/lebel/, standard library only, and is driven by profiles in operator/lebel/.
+
+<h3>Decoy types (up to 4 per hive, each on its own port):</h3>
+
+<h4><p> HTTP or HTTPS APIs</p></h4> Static routes that mimic an internal service, with an optional TLS certificate and a configurable Server banner. 
+<h4><p>TCP services</p></h4> Line-based protocols (FTP, SMTP, POP3, memcached, telnet-style admin consoles) or Redis's protocol. They send a fixed greeting and a fixed reply per command word.
+<h4><p>SSH</p></h4> Only the opening version exchange and key negotiation, then it hangs up. There's no login, no channel and no shell. It records the client's version string and its HASSH fingerprint, which links one tool's activity across decoys and days even as its IPs change.
+Templates via lebel new: internal API, IAM cache, Kubernetes API, Redis, FTP, SSH.
+
+Bait and canaries:
+
+Fake credentials and tokens carry a {canary} ID filled in at deploy time. Decoy hostnames end in .invalid, so they resolve nowhere.
+A request that sends a canary ID back to a decoy is logged as canary_seen. Cold Weld's canary watcher then turns it into an alert, which is what started the lab incident report.
+
+Autoscuttle (when a decoy is fingerprinted):
+
+Triggers:
+a scanner signature in the user agent or client ID (nuclei, nmap, masscan, zgrab, Shodan, Censys and others; extendable);
+too many unknown paths (6 by default);
+a request rate limit.
+Actions (you choose one):
+shutdown (stop listening, optionally coming back after rearm_after seconds);
+ignore-source (keep serving everyone else and silently drop that source);
+log-only.
+The request that tripped it is answered normally, and the reason is logged as intelligence.</p>
+    </li>
+    <li>
+      <h3>Output</h3>
+      <p>Operator choice and usage determines the type of output you get, you will be able to use orchestration MCPs to create documentation for incidents or intergate directly into the Cold-Weld-Dash.</p>
+    </li>
+  </ul>
+
+<h2 id="diagrams">Diagrams</h2>
+
+<div class="slides">
+  <div class="slide" id="d-architecture">
+    <p>
+      <a href="#d-self-improvement">Previous</a>
+      <span>1 of 7: How Cold Weld fits together</span>
+      <a href="#d-gate-chain">Next</a>
+    </p>
+    <a href="architecture.png"><img src="architecture.png" alt="How Cold Weld fits together"></a>
+  </div>
+  <div class="slide" id="d-gate-chain">
+    <p>
+      <a href="#d-architecture">Previous</a>
+      <span>2 of 7: The tool gates</span>
+      <a href="#d-temperaments">Next</a>
+    </p>
+    <a href="gate-chain.png"><img src="gate-chain.png" alt="The tool gates"></a>
+  </div>
+  <div class="slide" id="d-temperaments">
+    <p>
+      <a href="#d-gate-chain">Previous</a>
+      <span>3 of 7: Temperaments</span>
+      <a href="#d-unattended">Next</a>
+    </p>
+    <a href="temperaments.png"><img src="temperaments.png" alt="Temperaments"></a>
+  </div>
+  <div class="slide" id="d-unattended">
+    <p>
+      <a href="#d-temperaments">Previous</a>
+      <span>4 of 7: Unattended mode</span>
+      <a href="#d-plugin-trust">Next</a>
+    </p>
+    <a href="unattended.png"><img src="unattended.png" alt="Unattended mode"></a>
+  </div>
+  <div class="slide" id="d-plugin-trust">
+    <p>
+      <a href="#d-unattended">Previous</a>
+      <span>5 of 7: Plugins and MCP servers</span>
+      <a href="#d-canary-flow">Next</a>
+    </p>
+    <a href="plugin-trust.png"><img src="plugin-trust.png" alt="Plugins and MCP servers"></a>
+  </div>
+  <div class="slide" id="d-canary-flow">
+    <p>
+      <a href="#d-plugin-trust">Previous</a>
+      <span>6 of 7: Lebel: from bait to report</span>
+      <a href="#d-self-improvement">Next</a>
+    </p>
+    <a href="canary-flow.png"><img src="canary-flow.png" alt="Lebel: from bait to report"></a>
+  </div>
+  <div class="slide" id="d-self-improvement">
+    <p>
+      <a href="#d-canary-flow">Previous</a>
+      <span>7 of 7: Self-improvement</span>
+      <a href="#d-architecture">Next</a>
+    </p>
+    <a href="self-improvement.png"><img src="self-improvement.png" alt="Self-improvement"></a>
+  </div>
+</div>
+
+<h2>Usage</h2>
+
+<pre><code>$ git clone https://github.com/NoahOrejuela/Cold-Weld.git
+  $ cd Cold-Weld
+  $ python3 -m pip install ./cold-weld
+
+  $ mkdir ~/soc && cd ~/soc
+  $ cold-weld init
+  $ export COLD_WELD_BASE_URL=http://127.0.0.1:8080/v1 COLD_WELD_MODEL=glm-4.6
+  $ cold-weld doctor
+
+  $ cold-weld run "Triage the failed SSH logins in auth.log" --playbook playbooks/ssh_bruteforce_triage.md --temperament low
+  $ cold-weld ir --out report.md</code></pre>
+
+  <h2>Options</h2>
+
+<table>
+    <tr>
+      <th>Flag</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>--operator</code></td>
+      <td><code>operator</code></td>
+      <td>Your folder: tools, temperaments, scope, playbooks, docs, plugins and unattended rules.</td>
+    </tr>
+    <tr>
+      <td><code>--harness</code></td>
+      <td><code>harness</code></td>
+      <td>The four instruction files the model works from, which self-improvement may edit.</td>
+    </tr>
+    <tr>
+      <td><code>--state</code></td>
+      <td><code>state</code></td>
+      <td>Run records, improvement history, the approval queue and the hash-chained audit log.</td>
+    </tr>
+    <tr>
+      <td><code>--storage-cap</code></td>
+      <td><code>20G</code></td>
+      <td>Managed-storage ceiling for this launch. Otherwise taken from <code>COLD_WELD_STORAGE_CAP</code>, then <code>operator/storage.toml</code>.</td>
+    </tr>
+    <tr>
+      <td><code>--no-plugins</code></td>
+      <td><code>false</code></td>
+      <td>Start without any plugin, for when one is broken.</td>
+    </tr>
+    <tr>
+      <td><code>--temperament</code></td>
+      <td>set in <code>temperament.toml</code></td>
+      <td><code>run</code> and <code>improve</code>: <code>low</code> (read only), <code>medium</code> (changes on approval), <code>high</code> (changes and probes, with a reason and a scope), or one you define.</td>
+    </tr>
+    <tr>
+      <td><code>--playbook</code></td>
+      <td>none</td>
+      <td><code>run</code> and <code>improve</code>: a playbook under <code>operator/</code> to follow, e.g. <code>playbooks/ssh_bruteforce_triage.md</code>.</td>
+    </tr>
+    <tr>
+      <td><code>--scope</code></td>
+      <td><code>operator/scope.toml</code></td>
+      <td><code>run</code> and <code>improve</code>: the engagement scope. Probes and changes outside it are refused.</td>
+    </tr>
+    <tr>
+      <td><code>--case</code></td>
+      <td>none</td>
+      <td><code>run</code> and <code>improve</code>: load <code>operator/cases/NAME.md</code>, facts about this incident from you.</td>
+    </tr>
+    <tr>
+      <td><code>--max-steps</code></td>
+      <td>the temperament's</td>
+      <td><code>run</code> and <code>improve</code>: override the step limit. The time limit always comes from the temperament.</td>
+    </tr>
+    <tr>
+      <td><code>--reason</code></td>
+      <td>none</td>
+      <td><code>run</code>: why this run is needed. Required by temperaments with <code>requires_reason</code> (<code>high</code>), and written to the audit log.</td>
+    </tr>
+    <tr>
+      <td><code>--trials</code></td>
+      <td><code>1</code></td>
+      <td><code>improve</code>: runs per side, averaged, so one lucky run does not decide.</td>
+    </tr>
+    <tr>
+      <td><code>--replay</code></td>
+      <td><code>0</code></td>
+      <td><code>improve</code>: also re-run the K most recent earlier tasks to catch regressions.</td>
+    </tr>
+    <tr>
+      <td><code>--auto-adopt</code></td>
+      <td><code>false</code></td>
+      <td><code>improve</code>: apply a qualifying edit at once instead of staging it for <code>cold-weld adopt</code>. Audited either way.</td>
+    </tr>
+  </table>
+
+  <h2>Notes</h2>
+
+  <ul class="plain">
+    <li>Only end-to-end tested against a small Qwen model on llama.cpp. GLM support was tested against a mock server built from its documentation, so run <code>cold-weld doctor</code> and <code>cold-weld bench</code> against your own server before relying on it.</li>
+    <li>The model never gets a shell. It can only call tools you list in <code>operator/tools.toml</code>, each with a risk class you assign, and plugins and MCP servers come only from a pinned GitHub commit.</li>
+    <li>A run never goes past its time limit. Model calls, retries and tools are all cut off at the deadline, and the final report then gets 120 seconds of grace.</li>
+    <li>Self-improvement judges a report's form (no invented indicators, the required sections, no failed tool calls), not whether its verdict was right. Review staged edits before you adopt them.</li>
+    <li>MCP servers run over stdio only, and the beacon and sensor have only been tested on loopback. There's no Windows or IPv6 testing yet.</li>
+    <li>In unattended mode, an alert whose run crashes the watcher twice is parked in <code>state/inbox/failed/</code> with the reason, not retried.</li>
+  </ul>
+</main>
+
+<footer>
+  2026 Noah Orejuela @ Rutgers University [assoc: RUSEC, RAISE]
+</footer>
+
+</body>
+</html>
