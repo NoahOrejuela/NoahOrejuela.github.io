@@ -74,17 +74,17 @@
 <h4><p>SSH</p></h4> Only the opening version exchange and key negotiation, then it hangs up. There's no login, no channel and no shell. It records the client's version string and its HASSH fingerprint, which links one tool's activity across decoys and days even as its IPs change.
 Templates via lebel new: internal API, IAM cache, Kubernetes API, Redis, FTP, SSH.<br>
 
-Bait and canaries:<br>
+<strong><i>Bait and canaries:<br></strong></i>
 
 Fake credentials and tokens carry a {canary} ID filled in at deploy time. Decoy hostnames end in .invalid, so they resolve nowhere.<br>
 
-Autoscuttle (when a decoy is fingerprinted):<br>
+<strong><i>Autoscuttle (when a decoy is fingerprinted):<br></strong></i>
 
 Triggers:<br>
 a scanner signature in the user agent or client ID (nuclei, nmap, masscan, zgrab, Shodan, Censys and others; extendable);
 too many unknown paths (6 by default);
 a request rate limit.<br>
-Actions (you choose one):<br>
+</strong><i>Actions (you choose one):<br><strong></i>
 shutdown (stop listening, optionally coming back after rearm_after seconds);
 ignore-source (keep serving everyone else and silently drop that source);
 log-only.<br>
